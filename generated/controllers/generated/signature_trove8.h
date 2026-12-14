@@ -3,4 +3,4 @@
 //
 
 #define SIGNATURE_HASH 870982291
-#define TS_SIGNATURE "rusEFI main.2026.12.13.trove8.870982291"
+#define TS_SIGNATURE "rusEFI main.2026.12.14.trove8.870982291"
