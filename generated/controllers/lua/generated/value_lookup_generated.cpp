@@ -1963,6 +1963,9 @@ float getConfigValueByHash(const int hash) {
 // canSnifferIncludeBus
 		case -1408814862:
 			return engineConfiguration->canSnifferIncludeBus;
+// useCustomSdLoggingProfile
+		case -451785476:
+			return engineConfiguration->useCustomSdLoggingProfile;
 // gearDetectionUseOutputShaftSpeed
 		case 209205704:
 			return engineConfiguration->gearDetectionUseOutputShaftSpeed;
@@ -2182,6 +2185,48 @@ float getConfigValueByHash(const int hash) {
 // burstKnockDecayTime
 		case 1450535776:
 			return engineConfiguration->burstKnockDecayTime;
+// ghostCamEnabled
+		case -466823034:
+			return engineConfiguration->ghostCamEnabled;
+// ghostCamCltMin
+		case 1597862722:
+			return engineConfiguration->ghostCamCltMin;
+// ghostCamIdleBaseDuty
+		case 1182641210:
+			return engineConfiguration->ghostCamIdleBaseDuty;
+// ghostCamIdleRpm
+		case 25887464:
+			return engineConfiguration->ghostCamIdleRpm;
+// ghostCamTargetAfr
+		case -1635171173:
+			return engineConfiguration->ghostCamTargetAfr;
+// ghostCamIntakeCamAngle
+		case 2052304879:
+			return engineConfiguration->ghostCamIntakeCamAngle;
+// ghostCamExhaustCamAngle
+		case 1376749269:
+			return engineConfiguration->ghostCamExhaustCamAngle;
+// ghostCamTimingPid.pFactor
+		case 917929085:
+			return engineConfiguration->ghostCamTimingPid.pFactor;
+// ghostCamTimingPid.iFactor
+		case 467587894:
+			return engineConfiguration->ghostCamTimingPid.iFactor;
+// ghostCamTimingPid.dFactor
+		case -1694784655:
+			return engineConfiguration->ghostCamTimingPid.dFactor;
+// ghostCamTimingPid.offset
+		case 1680834069:
+			return engineConfiguration->ghostCamTimingPid.offset;
+// ghostCamTimingPid.periodMs
+		case -392353743:
+			return engineConfiguration->ghostCamTimingPid.periodMs;
+// ghostCamTimingPid.minValue
+		case 1330622031:
+			return engineConfiguration->ghostCamTimingPid.minValue;
+// ghostCamTimingPid.maxValue
+		case -19833199:
+			return engineConfiguration->ghostCamTimingPid.maxValue;
 // useEngineStateMachine
 		case 940343550:
 			return engineConfiguration->useEngineStateMachine;
@@ -2431,6 +2476,9 @@ float getConfigValueByHash(const int hash) {
 // wizardVeTable
 		case 346417305:
 			return config->wizardVeTable;
+// sdLoggingSchemaId
+		case -1779087295:
+			return config->sdLoggingSchemaId;
 	}
 	return static_cast<float>(EFI_ERROR_CODE);
 }
@@ -5706,6 +5754,11 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->canSnifferIncludeBus = (int)value;
 		return 1;
 	}
+		case -451785476:
+	{
+		engineConfiguration->useCustomSdLoggingProfile = (int)value;
+		return 1;
+	}
 		case 209205704:
 	{
 		engineConfiguration->gearDetectionUseOutputShaftSpeed = (int)value;
@@ -6069,6 +6122,76 @@ bool setConfigValueByName(const char *name, float value) {
 		case 1450535776:
 	{
 		engineConfiguration->burstKnockDecayTime = (int)value;
+		return 1;
+	}
+		case -466823034:
+	{
+		engineConfiguration->ghostCamEnabled = (int)value;
+		return 1;
+	}
+		case 1597862722:
+	{
+		engineConfiguration->ghostCamCltMin = (int)value;
+		return 1;
+	}
+		case 1182641210:
+	{
+		engineConfiguration->ghostCamIdleBaseDuty = (int)value;
+		return 1;
+	}
+		case 25887464:
+	{
+		engineConfiguration->ghostCamIdleRpm = (int)value;
+		return 1;
+	}
+		case -1635171173:
+	{
+		engineConfiguration->ghostCamTargetAfr = value;
+		return 1;
+	}
+		case 2052304879:
+	{
+		engineConfiguration->ghostCamIntakeCamAngle = value;
+		return 1;
+	}
+		case 1376749269:
+	{
+		engineConfiguration->ghostCamExhaustCamAngle = value;
+		return 1;
+	}
+		case 917929085:
+	{
+		engineConfiguration->ghostCamTimingPid.pFactor = value;
+		return 1;
+	}
+		case 467587894:
+	{
+		engineConfiguration->ghostCamTimingPid.iFactor = value;
+		return 1;
+	}
+		case -1694784655:
+	{
+		engineConfiguration->ghostCamTimingPid.dFactor = value;
+		return 1;
+	}
+		case 1680834069:
+	{
+		engineConfiguration->ghostCamTimingPid.offset = (int)value;
+		return 1;
+	}
+		case -392353743:
+	{
+		engineConfiguration->ghostCamTimingPid.periodMs = (int)value;
+		return 1;
+	}
+		case 1330622031:
+	{
+		engineConfiguration->ghostCamTimingPid.minValue = (int)value;
+		return 1;
+	}
+		case -19833199:
+	{
+		engineConfiguration->ghostCamTimingPid.maxValue = (int)value;
 		return 1;
 	}
 		case 940343550:
@@ -6484,6 +6607,11 @@ bool setConfigValueByName(const char *name, float value) {
 		case 346417305:
 	{
 		config->wizardVeTable = (int)value;
+		return 1;
+	}
+		case -1779087295:
+	{
+		config->sdLoggingSchemaId = (int)value;
 		return 1;
 	}
 	}

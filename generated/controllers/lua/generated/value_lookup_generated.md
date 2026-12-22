@@ -1957,6 +1957,9 @@ By default the idle solenoid is switched off whenever the engine is not turning,
 ### canSnifferIncludeBus
 Include CAN bus in trace using Elmue SLCAN prefixes (CAN1: none, CAN2: &, CAN3: $). Disable for standard SLCAN clients such as SavvyCAN or slcand. Reconnect the sniffer after changing this setting.
 
+### useCustomSdLoggingProfile
+
+
 ### gearDetectionUseOutputShaftSpeed
 Driveshaft reference for gear detection. Main Vehicle Speed uses wheel revolutions/km and final drive ratio. Output Shaft Speed reads shaft RPM directly and requires an OSS provider.
 
@@ -2033,10 +2036,10 @@ Delay before cutting fuel due to extra high oil pressure. Use this to ignore sho
 Time for the idle RPM target to ramp down from the elevated return-to-idle value (the RPM on entering idle, at most normal target + 'RPM upper limit') to the normal target. Longer duration gives a gentler, slower settle to idle. Only used when 'Ramp target on return to idle' is enabled.
 
 ### wastegatePositionOpenedVoltage
-Voltage when the wastegate is fully open
+Voltage when the @#WG_IN_SENTENCE#@ is fully open
 
 ### wastegatePositionClosedVoltage
-Voltage when the wastegate is closed
+Voltage when the @#WG_IN_SENTENCE#@ is closed
 
 ### vvlController.fuelAdderPercent
 
@@ -2175,6 +2178,48 @@ Pull ignition timing while the TPS acceleration-enrichment threshold is exceeded
 
 ### burstKnockDecayTime
 Linear decay time measured from the last above-threshold TPS sample. Zero removes retard as soon as the transient ends.
+
+### ghostCamEnabled
+Ghost Cam: master enable. Requires the Engine State Machine.
+
+### ghostCamCltMin
+Ghost Cam: minimum coolant temperature required to engage. Below this the mode cannot activate.
+
+### ghostCamIdleBaseDuty
+Ghost Cam: open-loop idle valve base duty override. Replaces the CLT-table idle position while active (closed-loop idle correction still adds on top).
+
+### ghostCamIdleRpm
+Ghost Cam: idle RPM target override. Used as the closed-loop idle RPM setpoint while active.
+
+### ghostCamTargetAfr
+Ghost Cam: AFR target override. Short term trim stays active and chases this target.
+
+### ghostCamIntakeCamAngle
+Ghost Cam: VVT intake cam target override. Cam overlap is the primary lope mechanism on VVT engines.
+
+### ghostCamExhaustCamAngle
+Ghost Cam: VVT exhaust cam target override.
+
+### ghostCamTimingPid.pFactor
+
+
+### ghostCamTimingPid.iFactor
+
+
+### ghostCamTimingPid.dFactor
+
+
+### ghostCamTimingPid.offset
+Linear addition to PID logic\nAlso known as feedforward.
+
+### ghostCamTimingPid.periodMs
+PID dTime
+
+### ghostCamTimingPid.minValue
+Output Min Duty Cycle
+
+### ghostCamTimingPid.maxValue
+Output Max Duty Cycle
 
 ### useEngineStateMachine
 Classify engine operating state and recognize shifts. State-based STFT is separately enabled below.
@@ -2423,5 +2468,8 @@ Release relief at or below target plus this value. Set below the engagement thre
 
 
 ### wizardVeTable
+
+
+### sdLoggingSchemaId
 
 
