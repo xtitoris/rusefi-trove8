@@ -664,6 +664,9 @@ float getConfigValueByHash(const int hash) {
 // verboseCan2
 		case -1056203297:
 			return engineConfiguration->verboseCan2;
+// disableEwgWhenEngineStopped
+		case 1006994307:
+			return engineConfiguration->disableEwgWhenEngineStopped;
 // mainRelayDisableTime
 		case 2053998026:
 			return engineConfiguration->mainRelayDisableTime;
@@ -1966,6 +1969,9 @@ float getConfigValueByHash(const int hash) {
 // useCustomSdLoggingProfile
 		case -451785476:
 			return engineConfiguration->useCustomSdLoggingProfile;
+// malfunctionIndicatorKeyOnDisabled
+		case 1779985888:
+			return engineConfiguration->malfunctionIndicatorKeyOnDisabled;
 // gearDetectionUseOutputShaftSpeed
 		case 209205704:
 			return engineConfiguration->gearDetectionUseOutputShaftSpeed;
@@ -2227,9 +2233,6 @@ float getConfigValueByHash(const int hash) {
 // ghostCamTimingPid.maxValue
 		case -19833199:
 			return engineConfiguration->ghostCamTimingPid.maxValue;
-// useEngineStateMachine
-		case 940343550:
-			return engineConfiguration->useEngineStateMachine;
 // smWotTpsThreshold
 		case -2047550909:
 			return engineConfiguration->smWotTpsThreshold;
@@ -3587,6 +3590,11 @@ bool setConfigValueByName(const char *name, float value) {
 		case -1056203297:
 	{
 		engineConfiguration->verboseCan2 = (int)value;
+		return 1;
+	}
+		case 1006994307:
+	{
+		engineConfiguration->disableEwgWhenEngineStopped = (int)value;
 		return 1;
 	}
 		case 2053998026:
@@ -5759,6 +5767,11 @@ bool setConfigValueByName(const char *name, float value) {
 		engineConfiguration->useCustomSdLoggingProfile = (int)value;
 		return 1;
 	}
+		case 1779985888:
+	{
+		engineConfiguration->malfunctionIndicatorKeyOnDisabled = (int)value;
+		return 1;
+	}
 		case 209205704:
 	{
 		engineConfiguration->gearDetectionUseOutputShaftSpeed = (int)value;
@@ -6192,11 +6205,6 @@ bool setConfigValueByName(const char *name, float value) {
 		case -19833199:
 	{
 		engineConfiguration->ghostCamTimingPid.maxValue = (int)value;
-		return 1;
-	}
-		case 940343550:
-	{
-		engineConfiguration->useEngineStateMachine = (int)value;
 		return 1;
 	}
 		case -2047550909:

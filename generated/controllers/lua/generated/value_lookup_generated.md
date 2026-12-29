@@ -410,7 +410,7 @@ CANbus thread period in ms
 Extra air taper amount
 
 ### boostControlSafeDutyCycle
-Duty cycle to use in case of a sensor failure. This duty cycle should produce the minimum possible amount of boost. This duty is also used in case any of the minimum RPM/TPS/MAP conditions are not met.
+Fallback solenoid duty or @#EWG_ABBREVIATION#@ opening on sensor failure or below the RPM, TPS or MAP limits. For minimum boost with @#EWG_ABBREVIATION#@, 100% requests fully open.
 
 ### acrRevolutions
 
@@ -657,6 +657,9 @@ If enabled we use four Push-Pull outputs to directly drive stepper idle air valv
 
 ### verboseCan2
 Print incoming and outgoing second bus CAN messages in rusEFI console
+
+### disableEwgWhenEngineStopped
+De-energize the @#WG_IN_SENTENCE#@ motor when the engine stops. Position calibration can still drive the motor with the engine stopped.
 
 ### mainRelayDisableTime
 Time after ignition turn-off before the main relay is disabled.
@@ -1960,6 +1963,9 @@ Include CAN bus in trace using Elmue SLCAN prefixes (CAN1: none, CAN2: &, CAN3: 
 ### useCustomSdLoggingProfile
 
 
+### malfunctionIndicatorKeyOnDisabled
+Check engine light with the key on and the engine stopped. On: lit, to show that the light works. Off: stays dark. Active error codes are shown either way.
+
 ### gearDetectionUseOutputShaftSpeed
 Driveshaft reference for gear detection. Main Vehicle Speed uses wheel revolutions/km and final drive ratio. Output Shaft Speed reads shaft RPM directly and requires an OSS provider.
 
@@ -2221,9 +2227,6 @@ Output Min Duty Cycle
 ### ghostCamTimingPid.maxValue
 Output Max Duty Cycle
 
-### useEngineStateMachine
-Classify engine operating state and recognize shifts. State-based STFT is separately enabled below.
-
 ### smWotTpsThreshold
 Engine SM: TPS threshold above which the engine is at Wide Open Throttle.
 
@@ -2285,13 +2288,13 @@ Add an AFR offset according to continuous time in the Engine State Machine WOT s
 VVT Advanced Mode: master enable. Replaces the fixed PID offset (Hold Duty) with an oil-pressure-based base duty curve, and the fixed PID P factor with a distance-from-target P factor curve.
 
 ### vvtIntake_iTermMin
-Intake VVT integral minimum. Both integral limits zero restore defaults of -1000 and 1000.
+Intake VVT integral minimum. Applies in both basic and advanced modes.
 
 ### vvtIntake_iTermMax
 Intake VVT integral maximum. Applies in both basic and advanced modes.
 
 ### vvtExhaust_iTermMin
-Exhaust VVT integral minimum. Both integral limits zero restore defaults of -1000 and 1000.
+Exhaust VVT integral minimum. Applies in both basic and advanced modes.
 
 ### vvtExhaust_iTermMax
 Exhaust VVT integral maximum. Applies in both basic and advanced modes.
